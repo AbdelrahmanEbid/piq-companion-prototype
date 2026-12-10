@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PIQ · Your Social Companion</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#app-main" class="skip-link visually-hidden">Skip to app</a>
+
+  <header class="utility-bar">
+    <div class="utility-brand">
+      <svg class="brand-svg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#A8391B"/>
+        <circle cx="16" cy="14" r="5" fill="none" stroke="#FAF7F2" stroke-width="2.2"/>
+        <path d="M10 24c1.6-3.2 10.4-3.2 12 0" fill="none" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="utility-title">PIQ</span>
+    </div>
+
+    <div class="utility-controls">
+      <button type="button" id="radius-pill-btn" class="area-pill" aria-label="Area distance settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 21s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <span id="header-area-text">Freising · 2 km</span>
+      </button>
+
+      <span id="call-countdown-badge" class="countdown-chip" hidden>
+        <span id="call-countdown-text">02:00</span>
+        <button type="button" id="cancel-timer-top-btn" class="chip-x-btn" aria-label="Cancel scheduled call">×</button>
+      </span>
+
+      <button type="button" id="open-ring-timer-btn" class="util-btn">Ring Test</button>
+      <button type="button" id="open-settings-btn" class="util-icon-btn" aria-label="Open Settings">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app-main" class="stage" tabindex="-1">
+    <div id="phone-shell" class="phone-shell">
+
+      <!-- VIEW 1: TODAY / NUDGE -->
+      <section id="view-nudge" class="app-view" aria-labelledby="h-nudge">
+        <div class="view-top-row">
+          <h1 id="h-nudge" tabindex="-1">Ready to go out?</h1>
+          <div class="level-strip" role="group" aria-label="How PIQ reaches you">
+            <button type="button" class="mini-pill is-active" data-level="popup">Message</button>
+            <button type="button" class="mini-pill" data-level="call">Call</button>
+          </div>
+        </div>
+
+        <div id="initiation-card" class="hero-call-card">
+          <div class="hero-card-meta">
+            <span id="nudge-source-badge" class="source-chip">Friends Circle · 400m</span>
+            <span id="nudge-time-chip" class="mono-time">18:30</span>
+          </div>
+
+          <div id="call-ring-bar" class="call-ring-bar" hidden>
+            <div class="call-bar-top">
+              <div class="call-bar-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>Voice Call Demo</span>
+              </div>
+              <button type="button" id="answer-call-btn" class="answer-mini-btn">Ring Now</button>
+            </div>
+            <div class="timer-quick-row">
+              <span>Or ring after:</span>
+              <button type="button" class="timer-chip" data-seconds="5">5 sec</button>
+              <button type="button" class="timer-chip" data-seconds="120">2 min</button>
+              <button type="button" class="timer-chip" data-seconds="180">3 min</button>
+            </div>
+          </div>
+
+          <h2 id="nudge-headline" class="hero-headline">Lukas is free 400m away</h2>
+          <p id="nudge-quote" class="hero-quote">
+            "Your running shoes are waiting at home. Lukas is free at 18:30 and wants to go for a 5 km run. Should I message him to meet at Weihenstephan Park Gate?"
+          </p>
+
+          <div class="hero-tags" id="nudge-tags">
+            <span>Classmate</span>
+            <span>5 km Run</span>
+            <span>Running Shoes</span>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" id="nudge-accept-btn" class="cta-inverse">
+              Yes, set it up
+            </button>
+            <div class="hero-sub-actions">
+              <button type="button" id="nudge-later-btn" class="cta-muted">19:30 instead</button>
+              <button type="button" id="nudge-skip-btn" class="cta-muted">Not today</button>
+            </div>
+          </div>
+
+          <div class="voice-bar">
+            <button type="button" id="replay-nudge-btn" class="voice-link-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              </svg>
+              <span>Listen</span>
+            </button>
+            <div class="scenario-dots" role="group" aria-label="Switch example person">
+              <button type="button" class="scen-pill is-active" data-scen="lukas">Lukas (Friend)</button>
+              <button type="button" class="scen-pill" data-scen="ahmed">Ahmed (Gym)</button>
+              <button type="button" class="scen-pill" data-scen="peter">Peter (Walk)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="nudge-status-banner" class="status-banner" hidden></div>
+
+        <div class="compact-list-block">
+          <div class="block-head">
+            <h2>Upcoming plans</h2>
+            <button type="button" class="text-link-btn" data-tab="plans">View all</button>
+          </div>
+          <ul id="nudge-upcoming-list" class="plan-preview-list"></ul>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PLANS -->
+      <section id="view-plans" class="app-view" aria-labelledby="h-plans" hidden>
+        <div class="view-top-row">
+          <h1 id="h-plans" tabindex="-1">Scheduled Meetups</h1>
+          <button type="button" id="sim-sick-btn" class="secondary-pill-btn">Test Sick Cancel</button>
+        </div>
+
+        <div id="sick-alert-box" class="alert-card" hidden>
+          <div class="alert-top">
+            <strong>PIQ Update · Ahmed felt sick</strong>
+            <span class="mono-badge">19:00</span>
+          </div>
+          <p id="sick-alert-text">
+            Ahmed felt sick today and had to cancel your 19:00 ZHS Campus Gym meetup. Want to talk to PIQ to find a backup friend?
+          </p>
+          <div class="alert-actions">
+            <button type="button" id="talk-sick-btn" class="primary-sm-btn">Talk to PIQ</button>
+            <button type="button" id="rebook-match-btn" class="ghost-sm-btn">Auto-Pick Lukas</button>
+            <button type="button" id="dismiss-alert-btn" class="ghost-sm-btn">Dismiss</button>
+          </div>
+        </div>
+
+        <ul id="plans-list" class="plans-full-list"></ul>
+      </section>
+
+      <!-- VIEW 3: CIRCLE -->
+      <section id="view-circle" class="app-view" aria-labelledby="h-circle" hidden>
+        <div class="view-top-row">
+          <h1 id="h-circle" tabindex="-1">Friends &amp; Family</h1>
+          <button type="button" id="show-qr-btn" class="secondary-pill-btn">My QR</button>
+        </div>
+        <p class="view-desc">
+          Add classmates, friends, or family you already trust. PIQ lets you both know when your hobbies and free times match.
+        </p>
+
+        <form id="add-friend-form" class="add-circle-form">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="friend-name-input">Name or @username</label>
+              <input id="friend-name-input" type="text" placeholder="e.g. Jonas or @jonas.fs" required>
+            </div>
+            <div class="field">
+              <label for="friend-rel-select">Group</label>
+              <select id="friend-rel-select">
+                <option value="Classmate">Classmate</option>
+                <option value="Close Friend">Close Friend</option>
+                <option value="Family">Family</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-inline">
+            <div class="field grow">
+              <label for="friend-activity-input">What you do together</label>
+              <input id="friend-activity-input" type="text" placeholder="Running, Gym, Coffee...">
+            </div>
+            <button type="submit" class="primary-sm-btn align-end">Add</button>
+          </div>
+        </form>
+
+        <div class="share-strip">
+          <span class="mono-handle">piq.app/join/tom-fs</span>
+          <button type="button" id="copy-invite-btn" class="ghost-sm-btn">Copy Invite Link</button>
+        </div>
+
+        <ul id="circle-list" class="circle-list"></ul>
+      </section>
+
+      <!-- VIEW 4: COMPANION SETUP (Dedicated Organized Page) -->
+      <section id="view-companion" class="app-view" aria-labelledby="h-companion" hidden>
+        <div class="view-top-row">
+          <h1 id="h-companion" tabindex="-1">Set Up Companion</h1>
+          <span id="engine-status-pill" class="badge-amber">Browser Voice</span>
+        </div>
+        <p class="view-desc">
+          Choose how PIQ sounds, how it talks to you, and tell it your hobbies by typing or speaking.
+        </p>
+
+        <!-- Voice & Language with Real Test Button -->
+        <div class="tonal-panel">
+          <h2>Voice &amp; Language</h2>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="lang-select">Language</label>
+              <select id="lang-select">
+                <option value="en">English</option>
+                <option value="de">Deutsch (German)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="voice-select">Voice</label>
+              <select id="voice-select">
+                <option value="Warm Female">Warm Female</option>
+                <option value="Calm Male">Calm Male</option>
+                <option value="Friendly Neutral">Friendly Neutral</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sample-row">
+            <button type="button" id="play-intro-btn" class="secondary-pill-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+              <span>Hear Example Voice</span>
+            </button>
+            <button type="button" id="open-key-settings-btn" class="ghost-sm-btn">Live AI Voice Setup</button>
+          </div>
+        </div>
+
+        <!-- Tone + Custom Tone -->
+        <div class="tonal-panel">
+          <h2>How PIQ talks to you</h2>
+          <div class="field">
+            <label for="tone-select">Choose a personality</label>
+            <select id="tone-select">
+              <option value="Playful & Friendly">Playful &amp; Friendly</option>
+              <option value="Calm & Gentle">Calm &amp; Gentle</option>
+              <option value="Short & Direct">Short &amp; Direct</option>
+              <option value="Mean / Tough Push">Mean / Tough Push (teasing coach)</option>
+              <option value="Custom">Write my own custom style</option>
+            </select>
+          </div>
+          <div id="custom-tone-wrap" class="field" hidden>
+            <label for="custom-tone-input">Describe your custom style</label>
+            <input id="custom-tone-input" type="text" placeholder="e.g. Tease me kindly if I sit on the couch too long">
+          </div>
+        </div>
+
+        <!-- Hobbies: Big Comfortable Text + Voice Dictation + Custom Tags -->
+        <div class="tonal-panel">
+          <div class="panel-head-row">
+            <h2>Your Hobbies &amp; Interests</h2>
+            <button type="button" id="mic-input-btn" class="secondary-pill-btn">Speak Hobbies</button>
+          </div>
+          <p class="field-hint">
+            Write or tap <strong>Speak Hobbies</strong> to describe what you like doing. You can write anything here.
+          </p>
+          <div class="field">
+            <label for="hobbies-textarea" class="visually-hidden">Write your hobbies and things you enjoy</label>
+            <textarea id="hobbies-textarea" rows="3" placeholder="e.g. I love running in the park, hitting the gym after class, cooking pasta with friends, cycling on weekends, and table tennis."></textarea>
+          </div>
+          <p id="voice-mic-status" class="field-hint"></p>
+          <div class="form-row-inline">
+            <div class="field grow">
+              <label for="custom-hobby-input">Or add a quick hobby tag</label>
+              <input id="custom-hobby-input" type="text" placeholder="e.g. Photography, Salsa, Chess">
+            </div>
+            <button type="button" id="add-custom-hobby-btn" class="primary-sm-btn">Add Tag</button>
+          </div>
+          <ul id="companion-hobby-tags" class="tag-cloud"></ul>
+        </div>
+
+        <!-- Schedule: Clean Selectable Pills + Custom Time -->
+        <div class="tonal-panel">
+          <h2>When You Are Free (Tap to Select)</h2>
+          <div id="setup-schedule-chips" class="chip-picker" role="group" aria-label="Select free times"></div>
+          <form id="setup-add-schedule-form" class="inline-add-form">
+            <label for="setup-schedule-input" class="visually-hidden">Add a custom free time</label>
+            <input id="setup-schedule-input" type="text" placeholder="Add custom time (e.g. Wed 16:30)">
+            <button type="submit" class="primary-sm-btn">Add Time</button>
+          </form>
+        </div>
+
+        <button type="button" id="save-companion-btn" class="primary-full-btn">Save Companion Setup</button>
+      </section>
+
+      <!-- VIEW 5: PROFILE -->
+      <section id="view-profile" class="app-view" aria-labelledby="h-profile" hidden>
+        <div class="view-top-row">
+          <h1 id="h-profile" tabindex="-1">My Profile</h1>
+          <div class="inline-btn-pair">
+            <button type="button" id="open-signup-btn" class="ghost-sm-btn">Account</button>
+            <button type="button" id="edit-profile-btn" class="secondary-pill-btn">Edit Info</button>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="avatar-circle" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FAF7F2" stroke-width="1.8">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M5 20c1.5-3.6 12.5-3.6 14 0" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="profile-info">
+            <strong id="profile-display-name">Tom Ebid</strong>
+            <span id="profile-handle" class="mono-sub">@tom.fs · Freising (2 km)</span>
+            <p id="profile-bio">M.Sc. Student at HSWT. Usually free after 18:00 for running, gym, or casual pizza.</p>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="panel-head-row">
+            <h2>My Hobbies</h2>
+            <button type="button" class="text-link-btn" data-tab="companion">Edit in Companion</button>
+          </div>
+          <p id="profile-hobbies-text" class="profile-notes-text"></p>
+          <ul id="profile-hobby-tags" class="tag-cloud"></ul>
+        </div>
+
+        <div class="section-block">
+          <h2>When I'm Usually Free</h2>
+          <div id="profile-schedule-chips" class="chip-picker" role="group" aria-label="Your usual free times"></div>
+          <form id="add-schedule-form" class="inline-add-form">
+            <label for="schedule-input" class="visually-hidden">Add a free time</label>
+            <input id="schedule-input" type="text" placeholder="Add time (e.g. Tue 17:30)">
+            <button type="submit" class="primary-sm-btn">Add</button>
+          </form>
+        </div>
+
+        <div class="section-block">
+          <h2>Things I Bought Lately</h2>
+          <p class="field-hint">Bought new running shoes or a bike? Add them here so PIQ gives you a fun nudge to use them.</p>
+          <ul id="gear-list" class="tag-cloud"></ul>
+          <form id="add-gear-form" class="inline-add-form">
+            <label for="gear-input" class="visually-hidden">Add something you bought</label>
+            <input id="gear-input" type="text" placeholder="e.g. New running shoes, Gym card">
+            <button type="submit" class="primary-sm-btn">Add Item</button>
+          </form>
+        </div>
+
+        <div class="section-block">
+          <h2>Companion Summary</h2>
+          <div class="kv-grid">
+            <div><span class="kv-k">Voice</span><strong id="pref-voice-val">Warm Female</strong></div>
+            <div><span class="kv-k">Style</span><strong id="pref-tone-val">Playful &amp; Friendly</strong></div>
+            <div><span class="kv-k">Area</span><strong id="pref-radius-val">2 km</strong></div>
+            <div><span class="kv-k">Reach</span><strong id="pref-level-val">Message</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Fixed 5-Tab Bar -->
+      <nav class="tab-bar" aria-label="Main sections">
+        <button type="button" class="tab-btn is-current" data-tab="nudge" aria-current="page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3a5 5 0 0 1 5 5v4l2 3H5l2-3V8a5 5 0 0 1 5-5z"/>
+            <path d="M10 19a2 2 0 0 0 4 0"/>
+          </svg>
+          <span>Today</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="plans">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3"/>
+            <path d="M3 10h18M8 3v4M16 3v4"/>
+          </svg>
+          <span>Plans</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="circle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.5"/>
+            <circle cx="17" cy="9" r="2.5"/>
+            <path d="M3 20c1-3.5 11-3.5 12 0M15 20c.5-2.2 4.5-2.2 6 0"/>
+          </svg>
+          <span>Circle</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="companion">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+          </svg>
+          <span>Companion</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20c1.5-3.6 12.5-3.6 14 0"/>
+          </svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+    </div>
+  </main>
+
+  <!-- DIALOG: Account / Sign Up -->
+  <dialog id="signup-dialog" closedby="any" aria-labelledby="signup-title">
+    <div class="dlg-head-row">
+      <h1 id="signup-title" class="dlg-title" tabindex="-1" autofocus>Join PIQ</h1>
+      <button type="button" class="dlg-x-btn" data-close-dialog="signup-dialog" aria-label="Close">×</button>
+    </div>
+    <p class="dlg-sub">Quick sign up. Adding hobbies, voice style, or items later is completely optional.</p>
+
+    <div class="auth-stack">
+      <button type="button" class="auth-btn auth-close-trigger">Continue with Google</button>
+      <button type="button" class="auth-btn auth-close-trigger">Continue with Apple</button>
+      <button type="button" class="auth-btn auth-close-trigger">
+        Continue with Instagram / Facebook (name &amp; photo)
+      </button>
+    </div>
+
+    <div class="divider-line"><span>or use your email</span></div>
+
+    <form id="signup-form" class="dlg-form">
+      <div class="field">
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email" autocomplete="email" placeholder="tom@student.hswt.de">
+      </div>
+      <label class="gdpr-check" for="reg-gdpr">
+        <input id="reg-gdpr" type="checkbox" checked>
+        <span>I agree to the Privacy Policy (EU servers, you control what PIQ remembers).</span>
+      </label>
+      <div class="dlg-actions">
+        <button type="button" id="signup-cancel-btn" class="ghost-sm-btn">Cancel</button>
+        <button type="submit" class="primary-sm-btn">Next: Companion Setup</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIALOG: Ring Test Delay Picker -->
+  <dialog id="ring-timer-dialog" closedby="any" aria-labelledby="ring-timer-title">
+    <div class="dlg-head-row">
+      <h1 id="ring-timer-title" class="dlg-title" tabindex="-1" autofocus>Test Incoming PIQ Call</h1>
+      <button type="button" class="dlg-x-btn" data-close-dialog="ring-timer-dialog" aria-label="Close">×</button>
+    </div>
+    <p class="dlg-sub">Pick when PIQ should ring your phone. Great for testing a real conversation in class or at home.</p>
+
+    <div class="timer-grid">
+      <button type="button" class="primary-sm-btn timer-pick-btn" data-seconds="0">Ring Now</button>
+      <button type="button" class="ghost-sm-btn timer-pick-btn" data-seconds="5">Ring in 5 sec (Demo)</button>
+      <button type="button" class="ghost-sm-btn timer-pick-btn" data-seconds="120">Ring in 2 minutes</button>
+      <button type="button" class="ghost-sm-btn timer-pick-btn" data-seconds="180">Ring in 3 minutes</button>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: Incoming Call Screen (Stage 1) -->
+  <dialog id="incoming-call-dialog" class="call-modal" closedby="none" aria-labelledby="inc-caller-name">
+    <div class="call-screen-inner">
+      <span class="call-kicker-text">Incoming call from your companion</span>
+      <div class="call-bubble-stage">
+        <div class="voice-ring ring-outer" aria-hidden="true"></div>
+        <div class="voice-ring ring-inner" aria-hidden="true"></div>
+        <div id="inc-orb" class="terracotta-orb orb-lg" aria-hidden="true"></div>
+      </div>
+      <h1 id="inc-caller-name" class="call-caller-title" tabindex="-1" autofocus>PIQ Voice</h1>
+      <p id="inc-caller-sub" class="call-caller-sub">Warm Female · Wants to check in about Lukas</p>
+
+      <div class="call-btn-pair">
+        <button type="button" id="inc-decline-btn" class="call-action-btn is-decline">Decline</button>
+        <button type="button" id="inc-answer-btn" class="call-action-btn is-answer">Answer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: Live Simulated or Gemini Live Voice Call (Stage 2) -->
+  <dialog id="active-call-dialog" class="call-modal" closedby="any" aria-labelledby="act-caller-name">
+    <div class="call-screen-inner">
+      <div class="active-call-topbar">
+        <div>
+          <h1 id="act-caller-name" class="call-caller-title-sm" tabindex="-1" autofocus>PIQ Companion</h1>
+          <span id="call-duration" class="mono-call-timer">00:00 · Warm Female</span>
+        </div>
+        <div class="call-top-ctrls">
+          <button type="button" id="pause-call-bubble-btn" class="call-mini-ctrl">Pause bubble</button>
+          <button type="button" id="close-call-x-btn" class="dlg-x-btn is-dark" aria-label="Close call">×</button>
+        </div>
+      </div>
+
+      <div class="call-bubble-stage">
+        <div id="active-ring-1" class="voice-ring ring-outer" aria-hidden="true"></div>
+        <div id="active-ring-2" class="voice-ring ring-inner" aria-hidden="true"></div>
+        <div id="active-voice-orb" class="terracotta-orb orb-lg is-talking" aria-hidden="true"></div>
+      </div>
+
+      <p id="active-call-state" class="speaking-label">PIQ is talking to you...</p>
+
+      <div class="transcript-box">
+        <p id="active-call-caption">
+          "Hey Tom! Your running shoes are waiting at home. Lukas is free at 18:30 and wants to go for a 5 km run. Should I message him to meet at Weihenstephan Park Gate?"
+        </p>
+      </div>
+
+      <div id="call-quick-replies" class="reply-quick-stack" aria-label="Quick voice replies">
+        <button type="button" class="reply-chip-btn" data-reply="book">Say: "Yes, book it with Lukas!"</button>
+        <button type="button" class="reply-chip-btn" data-reply="later">Say: "Ask if 19:30 works instead"</button>
+        <button type="button" class="reply-chip-btn" data-reply="other">Say: "Who else is free tonight?"</button>
+      </div>
+
+      <div class="active-call-footer">
+        <button type="button" id="call-speak-btn" class="call-mini-ctrl">Talk with Mic</button>
+        <button type="button" id="end-call-btn" class="call-action-btn is-decline">End Call</button>
+      </div>
+      <p id="live-call-mic-hint" class="call-mic-hint"></p>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: Settings & Optional Gemini Live Key -->
+  <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-title">
+    <div class="dlg-head-row">
+      <h1 id="settings-title" class="dlg-title" tabindex="-1" autofocus>Settings</h1>
+      <button type="button" class="dlg-x-btn" data-close-dialog="settings-dialog" aria-label="Close">×</button>
+    </div>
+    <p class="dlg-sub">Control who PIQ suggests, distance, voice sound, and optional live AI voice.</p>
+
+    <div class="settings-group">
+      <h2>Audio &amp; Matches</h2>
+      <label class="switch-row" for="audio-toggle">
+        <span>Spoken Voice Sound</span>
+        <input id="audio-toggle" type="checkbox" switch checked>
+      </label>
+      <label class="switch-row" for="set-circle">
+        <span>Friends, Classmates &amp; Family</span>
+        <input id="set-circle" type="checkbox" switch checked>
+      </label>
+      <label class="switch-row" for="set-peers">
+        <span>Friendly New People Nearby</span>
+        <input id="set-peers" type="checkbox" switch checked>
+      </label>
+    </div>
+
+    <div class="settings-group">
+      <label class="range-label" for="radius-range">
+        <span>How close they should live</span>
+        <strong id="radius-value" class="mono-sub">2 km</strong>
+      </label>
+      <input id="radius-range" type="range" min="1" max="5" step="1" value="2">
+    </div>
+
+    <div class="settings-group">
+      <h2>How should PIQ reach out?</h2>
+      <label class="radio-row"><input type="radio" name="init-level" value="popup" checked> <span>Pop-up message on phone</span></label>
+      <label class="radio-row"><input type="radio" name="init-level" value="call"> <span>Simulated phone call (voice)</span></label>
+    </div>
+
+    <div class="settings-group">
+      <h2>Real Sound-to-Sound AI (Optional)</h2>
+      <p class="field-hint">
+        For real live English &amp; German conversation, paste your own Google AI Studio Gemini API key. It stays only in this phone's browser storage and is never uploaded.
+      </p>
+      <div class="field">
+        <label for="gemini-key-input">Gemini API Key (from aistudio.google.com)</label>
+        <input id="gemini-key-input" type="password" autocomplete="off" placeholder="AIza...">
+      </div>
+      <div class="field">
+        <label for="gemini-model-input">Gemini Live Audio Model</label>
+        <input id="gemini-model-input" type="text" value="models/gemini-2.5-flash-native-audio-preview-09-2025">
+      </div>
+    </div>
+
+    <div class="dlg-actions">
+      <button type="button" id="clear-memory-btn" class="danger-sm-btn">Clear Info</button>
+      <button type="button" id="settings-save-btn" class="primary-sm-btn">Save &amp; Close</button>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: Edit Profile -->
+  <dialog id="edit-profile-dialog" closedby="any" aria-labelledby="edit-prof-title">
+    <div class="dlg-head-row">
+      <h1 id="edit-prof-title" class="dlg-title" tabindex="-1" autofocus>Edit Your Info</h1>
+      <button type="button" class="dlg-x-btn" data-close-dialog="edit-profile-dialog" aria-label="Close">×</button>
+    </div>
+    <form id="edit-profile-form" class="dlg-form">
+      <div class="field">
+        <label for="edit-name-input">Your Name</label>
+        <input id="edit-name-input" type="text" value="Tom Ebid" required>
+      </div>
+      <div class="field">
+        <label for="edit-bio-input">Short Bio</label>
+        <textarea id="edit-bio-input" rows="3">M.Sc. Student at HSWT. Usually free after 18:00 for running, gym, or casual pizza.</textarea>
+      </div>
+      <div class="dlg-actions">
+        <button type="button" id="edit-prof-cancel" class="ghost-sm-btn">Cancel</button>
+        <button type="submit" class="primary-sm-btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIALOG: Friend QR Code -->
+  <dialog id="qr-dialog" closedby="any" aria-labelledby="qr-title">
+    <div class="dlg-head-row">
+      <h1 id="qr-title" class="dlg-title" tabindex="-1" autofocus>Add Tom with QR</h1>
+      <button type="button" class="dlg-x-btn" data-close-dialog="qr-dialog" aria-label="Close">×</button>
+    </div>
+    <p class="dlg-sub">Classmates or family can scan this to join your Friends Circle right away.</p>
+    <div class="qr-box" aria-hidden="true">
+      <svg width="140" height="140" viewBox="0 0 14 14" shape-rendering="crispEdges">
+        <rect width="14" height="14" fill="#FFFFFF"/>
+        <path d="M1 1h4v4H1zM9 1h4v4H9zM1 9h4v4H1zM2 2v2h2V2zM10 2v2h2V2zM2 10v2h2v-2zM6 1h2v2H6zM6 5h2v4H6zM1 6h4v2H1zM9 6h4v2H9zM9 9h2v2H9zM11 11h2v2h-2zM7 10h2v3H7z" fill="#1C1917"/>
+      </svg>
+    </div>
+    <p class="mono-center">@tom.fs · piq.app/join/tom-fs</p>
+  </dialog>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
